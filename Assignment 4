@@ -1,0 +1,185 @@
+1. Create Structure for Student (Name, Age, Marks)
+Program:
+#include <stdio.h>
+
+struct Student
+{
+    char name[50];
+    int age;
+    float marks;
+};
+
+int main()
+{
+    struct Student s;
+
+    printf("Enter student name: ");
+    scanf("%s", s.name);
+
+    printf("Enter age: ");
+    scanf("%d", &s.age);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+
+    printf("\nStudent Details\n");
+    printf("Name: %s\n", s.name);
+    printf("Age: %d\n", s.age);
+    printf("Marks: %.2f\n", s.marks);
+
+    return 0;
+}
+
+Output:
+Enter student name: Meena
+Enter age: 20
+Enter marks: 95
+
+Student Details
+Name: Meena
+Age: 20
+Marks: 95.00
+
+2. Write Structure Data to File and Read It Back
+Program:
+#include <stdio.h>
+
+struct Student
+{
+    char name[50];
+    int age;
+    float marks;
+};
+
+int main()
+{
+    struct Student s, r;
+    FILE *fp;
+
+    printf("Enter student name: ");
+    scanf("%s", s.name);
+
+    printf("Enter age: ");
+    scanf("%d", &s.age);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+
+    fp = fopen("student.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    fprintf(fp, "%s %d %.2f", s.name, s.age, s.marks);
+    fclose(fp);
+
+    fp = fopen("student.txt", "r");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    fscanf(fp, "%s %d %f", r.name, &r.age, &r.marks);
+
+    printf("\nStudent Details from File\n");
+    printf("Name: %s\n", r.name);
+    printf("Age: %d\n", r.age);
+    printf("Marks: %.2f\n", r.marks);
+
+    fclose(fp);
+
+    return 0;
+}
+
+Output:
+Enter student name: Meena
+Enter age: 20
+Enter marks: 95
+
+Student Details from File
+Name: Meena
+Age: 20
+Marks: 95.00
+
+3. Count Number of Lines in a File
+Program:
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char ch;
+    int lines = 0;
+
+    fp = fopen("sample.txt", "r");
+
+    if (fp == NULL)
+    {
+        printf("File not found");
+        return 1;
+    }
+
+    while ((ch = fgetc(fp)) != EOF)
+    {
+        if (ch == '\n')
+            lines++;
+    }
+
+    fclose(fp);
+
+    printf("Number of lines: %d", lines);
+
+    return 0;
+}
+
+File Content (sample.txt):
+C Programming
+Data Structures
+File Handling
+
+Output:
+Number of lines: 3
+
+4. Append Data to Existing File
+Program:
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char data[100];
+
+    fp = fopen("sample.txt", "a");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    printf("Enter data to append: ");
+    scanf(" %[^\n]", data);
+
+    fprintf(fp, "%s\n", data);
+
+    fclose(fp);
+
+    printf("Data appended successfully");
+
+    return 0;
+}
+
+Output:
+Enter data to append: Welcome to C Programming
+Data appended successfully
+
+Updated File Content:
+C Programming
+Data Structures
+File Handling
+Welcome to C Programming
