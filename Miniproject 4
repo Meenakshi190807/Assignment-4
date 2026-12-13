@@ -1,0 +1,109 @@
+MINI PROJECT
+5. Employee Management System with File Storage
+Aim: To develop an Employee Management System using structures and file handling in C.
+
+Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Employee
+{
+    int id;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct Employee e;
+    FILE *fp;
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- Employee Management System ---\n");
+        printf("1. Add Employee\n");
+        printf("2. Display Employees\n");
+        printf("3. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                fp = fopen("employee.txt", "a");
+
+                if (fp == NULL)
+                {
+                    printf("File cannot be opened\n");
+                    return 1;
+                }
+
+                printf("Enter Employee ID: ");
+                scanf("%d", &e.id);
+
+                printf("Enter Employee Name: ");
+                scanf("%s", e.name);
+
+                printf("Enter Salary: ");
+                scanf("%f", &e.salary);
+
+                fprintf(fp, "%d %s %.2f\n",
+                        e.id, e.name, e.salary);
+
+                fclose(fp);
+
+                printf("Employee added successfully!\n");
+                break;
+
+            case 2:
+                fp = fopen("employee.txt", "r");
+
+                if (fp == NULL)
+                {
+                    printf("No employee records found\n");
+                    break;
+                }
+
+                printf("\nEmployee Details\n");
+
+                printf("ID\tName\tSalary\n");
+
+                while (fscanf(fp, "%d %49s %f",
+                       &e.id, e.name, &e.salary) == 3)
+                {
+                    printf("%d\t%s\t%.2f\n",
+                           e.id, e.name, e.salary);
+                }
+
+                fclose(fp);
+                break;
+
+            case 3:
+                printf("Exiting program...");
+                exit(0);
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+Output:
+--- Employee Management System ---
+1. Add Employee
+2. Display Employees
+3. Exit
+
+Enter your choice: 1
+
+Enter Employee ID: 101
+Enter Employee Name: Arun
+Enter Salary: 25000
+
+Employee added successfully!
+
+--- Employee Management System ---
